@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Bank — Banking for the Future</title>
+<link href="https://fonts.googleapis.com/css2?family=Calibri:wght@300;400;600;700&family=Merriweather:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    /* Exact Intellect Design Arena palette from slides */
+    --green-dark:   #1B4332;   /* dark forest green — hero bg, nav */
+    --green-mid:    #2D6A4F;   /* mid green — section accents */
+    --green-light:  #40916C;   /* lighter green */
+    --green-pale:   #D8F3DC;   /* very pale green bg tint */
+    --green-tint:   #EEF7F1;   /* card backgrounds */
+    --gold:         #B7990D;   /* Intellect gold — item 2/4/6 */
+    --gold-mid:     #9A7D0A;
+    --gold-light:   #D4B728;
+    --gold-pale:    #FDF6DC;
+    --grey-dark:    #5A5A5A;   /* item 3 dark grey */
+    --grey-mid:     #8A8A8A;
+    --grey-light:   #E8E8E8;
+    --white:        #FFFFFF;
+    --off-white:    #F8F8F6;
+    --text-dark:    #1A1A1A;
+    --text-mid:     #444444;
+    --text-muted:   #777777;
+    --border:       rgba(27,67,50,0.12);
+    --shadow:       0 4px 24px rgba(27,67,50,0.10);
+    --shadow-lg:    0 16px 56px rgba(27,67,50,0.16);
+    --footer-bar:   #101D16;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', 'Calibri', sans-serif;
+    background: var(--off-white);
+    color: var(--text-dark);
+    overflow-x: hidden;
+  }
+
+  /* ── BOTTOM COLOUR BAR (like Intellect slides) ── */
+  .intellect-bar {
+    height: 6px;
+    background: linear-gradient(90deg, var(--green-dark) 50%, var(--gold) 50%);
+  }
+
+  /* ── NAV ──────────────────────────────────────── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(27,67,50,0.97);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(183,153,13,0.25);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px;
+  }
+  .nav-logo {
+    display: flex; align-items: center; gap: 10px; text-decoration: none;
+  }
+  .nav-logo-box {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    border-radius: 6px;
+    display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 18px;
+    color: var(--green-dark); font-family: 'Playfair Display', serif;
+  }
+  .nav-logo-name {
+    font-size: 18px; font-weight: 700;
+    color: var(--white); letter-spacing: 0.02em;
+  }
+  .nav-logo-name span { color: var(--gold-light); }
+  .nav-tagline {
+    font-size: 10px; color: rgba(255,255,255,0.45);
+    letter-spacing: 0.1em; text-transform: uppercase;
+    margin-left: 2px; margin-top: 2px;
+  }
+
+  .nav-links {
+    display: flex; align-items: center; gap: 32px; list-style: none;
+  }
+  .nav-links a {
+    text-decoration: none; color: rgba(255,255,255,0.7);
+    font-size: 14px; font-weight: 400; letter-spacing: 0.02em;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold-light); }
+
+  .nav-cta { display: flex; align-items: center; gap: 10px; }
+  .btn-nav-outline {
+    padding: 8px 18px;
+    border: 1px solid rgba(183,153,13,0.55);
+    border-radius: 4px; color: var(--gold-light);
+    background: transparent; font-size: 13px; font-weight: 600;
+    cursor: pointer; text-decoration: none; transition: all 0.2s;
+    font-family: 'Lato', sans-serif;
+  }
+  .btn-nav-outline:hover { background: rgba(183,153,13,0.12); border-color: var(--gold); }
+  .btn-nav-solid {
+    padding: 8px 20px;
+    background: var(--gold); border: none; border-radius: 4px;
+    color: var(--green-dark); font-size: 13px; font-weight: 700;
+    cursor: pointer; text-decoration: none; transition: all 0.2s;
+    font-family: 'Lato', sans-serif;
+  }
+  .btn-nav-solid:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  /* ── HERO ─────────────────────────────────────── */
+  #home {
+    min-height: 100vh;
+    background: var(--green-dark);
+    display: flex; align-items: center;
+    padding: 120px 5% 80px;
+    position: relative; overflow: hidden;
+  }
+  /* Organic wave shapes like Intellect slides */
+  .hero-wave-1 {
+    position: absolute; right: -100px; bottom: -60px;
+    width: 700px; height: 500px;
+    background: rgba(45,106,79,0.55);
+    border-radius: 60% 40% 70% 30% / 50% 60% 40% 50%;
+    pointer-events: none;
+  }
+  .hero-wave-2 {
+    position: absolute; right: 5%; top: 50%;
+    transform: translateY(-50%);
+    width: 420px; height: 420px;
+    border: 2px solid rgba(255,255,255,0.15);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  .hero-wave-3 {
+    position: absolute; right: 7%; top: 50%;
+    transform: translateY(-50%);
+    width: 360px; height: 360px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+    pointer-events: none;
+  }
+  /* Grid pattern like slide bg */
+  .hero-grid {
+    position: absolute; inset: 0;
+    background-image:
+      linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+  }
+
+  .hero-content {
+    max-width: 580px; position: relative; z-index: 2;
+    animation: fadeUp 0.9s ease both;
+  }
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 5px 14px;
+    border: 1px solid rgba(183,153,13,0.45);
+    border-radius: 100px;
+    font-size: 11px; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; color: var(--gold-light);
+    margin-bottom: 24px;
+  }
+  .hero-badge::before {
+    content: ''; width: 6px; height: 6px;
+    background: var(--gold); border-radius: 50%;
+    animation: blink 2s ease infinite;
+  }
+  @keyframes blink { 0%,100%{opacity:1}50%{opacity:0.3} }
+
+  .hero-h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(38px, 4.5vw, 58px);
+    font-weight: 700; line-height: 1.14;
+    color: var(--white); margin-bottom: 20px;
+  }
+  .hero-h1 em { color: var(--gold-light); font-style: normal; }
+
+  .hero-sub {
+    font-size: 16px; font-weight: 300; line-height: 1.75;
+    color: rgba(255,255,255,0.6); margin-bottom: 40px; max-width: 460px;
+  }
+  .hero-actions { display: flex; gap: 14px; flex-wrap: wrap; }
+  .btn-primary {
+    padding: 13px 30px;
+    background: var(--gold); border: none; border-radius: 4px;
+    color: var(--green-dark); font-size: 14px; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.25s; font-family: 'Lato', sans-serif;
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(183,153,13,0.35); }
+  .btn-ghost {
+    padding: 13px 30px;
+    background: transparent; border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 4px; color: rgba(255,255,255,0.8);
+    font-size: 14px; font-weight: 400;
+    cursor: pointer; text-decoration: none;
+    display: inline-flex; align-items: center; gap: 8px;
+    transition: all 0.25s; font-family: 'Lato', sans-serif;
+  }
+  .btn-ghost:hover { border-color: rgba(255,255,255,0.7); color: var(--white); }
+
+  .hero-stats {
+    display: flex; gap: 36px; margin-top: 56px; padding-top: 36px;
+    border-top: 1px solid rgba(255,255,255,0.1);
+  }
+  .hero-stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700; color: var(--gold-light);
+  }
+  .hero-stat-label { font-size: 12px; color: rgba(255,255,255,0.45); margin-top: 3px; }
+
+  /* floating card in hero */
+  .hero-card-area {
+    position: absolute; right: 5%; top: 50%;
+    transform: translateY(-50%);
+    z-index: 3;
+    animation: fadeUp 1s ease 0.4s both;
+  }
+  .bank-hero-card {
+    width: 310px;
+    background: linear-gradient(145deg, rgba(45,106,79,0.9) 0%, rgba(27,67,50,0.95) 100%);
+    border: 1px solid rgba(183,153,13,0.35);
+    border-radius: 16px; padding: 26px;
+    backdrop-filter: blur(8px);
+    box-shadow: 0 24px 64px rgba(0,0,0,0.4);
+  }
+  .bhc-top { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 28px; }
+  .bhc-chip { width: 38px; height: 28px; background: var(--gold); border-radius: 5px; opacity: 0.85; }
+  .bhc-brand { font-family: 'Playfair Display',serif; font-size: 13px; color: rgba(255,255,255,0.8); }
+  .bhc-num { font-size: 16px; letter-spacing: 0.2em; color: rgba(255,255,255,0.7); font-weight: 300; margin-bottom: 20px; }
+  .bhc-bottom { display: flex; justify-content: space-between; }
+  .bhc-lbl { font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 3px; }
+  .bhc-val { font-size: 13px; color: rgba(255,255,255,0.85); font-weight: 400; }
+  .bhc-card2 {
+    width: 310px; margin-top: -48px; margin-left: 16px;
+    background: linear-gradient(145deg, rgba(27,50,30,0.6), rgba(15,30,18,0.6));
+    border: 1px solid rgba(183,153,13,0.15);
+    border-radius: 16px; height: 80px;
+    position: relative; z-index: -1;
+  }
+
+  /* ── SECTION COMMONS ─────────────────────────── */
+  section { padding: 96px 5%; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 11px; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 0.12em; color: var(--green-mid); margin-bottom: 12px;
+  }
+  .section-tag::before { content: ''; width: 22px; height: 3px; background: var(--green-mid); border-radius: 2px; }
+  .section-h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 3vw, 38px);
+    font-weight: 700; line-height: 1.22; color: var(--green-dark);
+    margin-bottom: 14px;
+  }
+  .section-sub {
+    font-size: 15px; color: var(--text-muted); line-height: 1.75; max-width: 500px;
+  }
+  .section-header { margin-bottom: 52px; }
+
+  /* ── PRODUCTS ─────────────────────────────────── */
+  #products { background: var(--white); }
+  .products-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr)); gap: 20px;
+  }
+
+  /* Card colours cycling like agenda slide: green / gold / grey / green */
+  .prod-card {
+    border-radius: 10px;
+    border: 1px solid transparent;
+    padding: 28px;
+    background: var(--green-tint);
+    position: relative; overflow: hidden;
+    transition: all 0.3s; text-decoration: none; color: inherit; display: block;
+    border-left: 4px solid var(--green-dark);
+  }
+  .prod-card:nth-child(2) { background: var(--gold-pale); border-left-color: var(--gold); }
+  .prod-card:nth-child(3) { background: #F3F3F3; border-left-color: var(--grey-dark); }
+  .prod-card:nth-child(4) { background: var(--green-tint); border-left-color: var(--green-mid); }
+
+  .prod-card:hover { box-shadow: var(--shadow-lg); transform: translateY(-4px); }
+  .prod-card:hover .prod-arrow { transform: translateX(4px); }
+
+  .prod-icon {
+    width: 48px; height: 48px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; margin-bottom: 18px;
+    background: var(--green-dark); color: white;
+  }
+  .prod-card:nth-child(2) .prod-icon { background: var(--gold); color: var(--green-dark); }
+  .prod-card:nth-child(3) .prod-icon { background: var(--grey-dark); }
+  .prod-card:nth-child(4) .prod-icon { background: var(--green-mid); }
+
+  .prod-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 36px; font-weight: 700;
+    color: var(--green-dark); opacity: 0.12;
+    position: absolute; top: 16px; right: 20px;
+    line-height: 1;
+  }
+  .prod-card:nth-child(2) .prod-num { color: var(--gold); }
+  .prod-card:nth-child(3) .prod-num { color: var(--grey-dark); }
+
+  .prod-card h3 {
+    font-size: 17px; font-weight: 700; color: var(--green-dark); margin-bottom: 8px;
+  }
+  .prod-card:nth-child(2) h3 { color: var(--gold-mid); }
+  .prod-card:nth-child(3) h3 { color: var(--grey-dark); }
+  .prod-card p { font-size: 13px; color: var(--text-muted); line-height: 1.65; margin-bottom: 18px; }
+  .prod-feats { list-style: none; display: flex; flex-direction: column; gap: 7px; margin-bottom: 20px; }
+  .prod-feats li { font-size: 13px; color: var(--text-mid); display: flex; align-items: center; gap: 8px; }
+  .prod-feats li::before {
+    content: '✓'; font-size: 10px; font-weight: 700;
+    color: var(--green-dark); width: 18px; height: 18px;
+    background: rgba(27,67,50,0.12); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .prod-card:nth-child(2) .prod-feats li::before { color: var(--gold); background: rgba(183,153,13,0.12); }
+  .prod-card:nth-child(3) .prod-feats li::before { color: var(--grey-dark); background: rgba(90,90,90,0.12); }
+
+  .prod-link { font-size: 13px; font-weight: 700; color: var(--green-dark); display: flex; align-items: center; gap: 6px; }
+  .prod-card:nth-child(2) .prod-link { color: var(--gold-mid); }
+  .prod-card:nth-child(3) .prod-link { color: var(--grey-dark); }
+  .prod-arrow { transition: transform 0.2s; }
+
+  /* ── ACCOUNTS ─────────────────────────────────── */
+  #accounts { background: var(--off-white); }
+  .tabs-row {
+    display: flex; gap: 0; margin-bottom: 40px;
+    border-bottom: 2px solid var(--grey-light);
+  }
+  .atab {
+    padding: 12px 28px;
+    border: none; background: transparent;
+    font-size: 14px; font-weight: 600; cursor: pointer;
+    color: var(--text-muted); border-bottom: 3px solid transparent;
+    margin-bottom: -2px; transition: all 0.2s;
+    font-family: 'Lato', sans-serif; letter-spacing: 0.02em;
+  }
+  .atab.active { color: var(--green-dark); border-bottom-color: var(--green-dark); }
+  .atab:hover:not(.active) { color: var(--green-mid); }
+
+  .acontent { display: none; }
+  .acontent.active { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+
+  .account-benefits { list-style: none; display: flex; flex-direction: column; gap: 14px; margin-bottom: 32px; }
+  .ab-item {
+    display: flex; gap: 14px; align-items: flex-start;
+    padding: 16px; background: var(--white);
+    border-radius: 8px; border: 1px solid var(--border);
+    border-left: 3px solid var(--green-dark);
+  }
+  .ab-icon {
+    width: 38px; height: 38px; border-radius: 8px;
+    background: var(--green-tint); display: flex; align-items: center;
+    justify-content: center; font-size: 17px; flex-shrink: 0;
+  }
+  .ab-text h4 { font-size: 14px; font-weight: 700; color: var(--green-dark); margin-bottom: 3px; }
+  .ab-text p { font-size: 13px; color: var(--text-muted); line-height: 1.55; }
+
+  .account-visual-box {
+    background: var(--green-dark);
+    border-radius: 14px; padding: 34px;
+    box-shadow: var(--shadow-lg); color: white;
+  }
+  .avb-badge {
+    display: inline-block; padding: 4px 12px;
+    background: rgba(183,153,13,0.2);
+    border: 1px solid rgba(183,153,13,0.45);
+    border-radius: 100px; font-size: 10px;
+    color: var(--gold-light); text-transform: uppercase;
+    letter-spacing: 0.1em; margin-bottom: 12px;
+  }
+  .avb-label { font-size: 11px; color: rgba(255,255,255,0.45); margin-bottom: 4px; }
+  .avb-balance {
+    font-family: 'Playfair Display', serif;
+    font-size: 34px; font-weight: 700; color: var(--gold-light);
+  }
+  .avb-balance span { font-size: 16px; }
+  .avb-rate { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 5px; }
+  .avb-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 22px 0; }
+  .avb-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .avb-sl { font-size: 10px; color: rgba(255,255,255,0.4); margin-bottom: 3px; }
+  .avb-sv { font-size: 15px; font-weight: 600; color: rgba(255,255,255,0.88); }
+
+  /* ── FEATURE HIGHLIGHT BOX (replaces account visual) ── */
+  .feat-highlight-box {
+    background: var(--green-dark);
+    border-radius: 14px; padding: 32px;
+    box-shadow: var(--shadow-lg);
+  }
+  .fhb-header {
+    display: flex; align-items: center; gap: 16px; margin-bottom: 8px;
+  }
+  .fhb-icon {
+    width: 52px; height: 52px; border-radius: 12px;
+    background: rgba(183,153,13,0.2);
+    border: 1px solid rgba(183,153,13,0.35);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+  .fhb-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700; color: var(--white);
+    margin-bottom: 3px;
+  }
+  .fhb-sub { font-size: 12px; color: rgba(255,255,255,0.45); }
+  .fhb-divider { height: 1px; background: rgba(255,255,255,0.08); margin: 20px 0; }
+  .fhb-features { display: flex; flex-direction: column; gap: 18px; }
+  .fhb-feat {
+    display: flex; align-items: flex-start; gap: 14px;
+  }
+  .fhb-feat-icon {
+    width: 36px; height: 36px; border-radius: 8px;
+    background: rgba(255,255,255,0.06);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 16px; flex-shrink: 0;
+  }
+  .fhb-feat-title {
+    font-size: 13px; font-weight: 700;
+    color: var(--gold-light); margin-bottom: 3px;
+  }
+  .fhb-feat-desc { font-size: 12px; color: rgba(255,255,255,0.45); line-height: 1.5; }
+
+  /* ── LOANS ────────────────────────────────────── */
+  #loans { background: var(--white); }
+  .loans-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 18px; }
+
+  /* Loans use the 5-column horizontal agenda style */
+  .loan-card {
+    border-radius: 8px; padding: 26px;
+    border: 1px solid var(--border);
+    background: var(--off-white);
+    transition: all 0.3s; cursor: pointer;
+    border-top: 3px solid var(--green-dark);
+    position: relative; overflow: hidden;
+  }
+  .loan-card:nth-child(2) { border-top-color: var(--gold); }
+  .loan-card:nth-child(3) { border-top-color: var(--green-mid); }
+  .loan-card:nth-child(4) { border-top-color: var(--grey-dark); }
+  .loan-card:hover { box-shadow: var(--shadow); transform: translateY(-3px); border-color: transparent; }
+
+  .loan-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--green-dark); margin-bottom: 4px;
+  }
+  .loan-card:nth-child(2) .loan-num { color: var(--gold); }
+  .loan-card:nth-child(3) .loan-num { color: var(--green-mid); }
+  .loan-card:nth-child(4) .loan-num { color: var(--grey-dark); }
+
+  .loan-divline {
+    width: 40px; height: 3px; border-radius: 2px;
+    background: var(--green-dark); margin-bottom: 14px;
+  }
+  .loan-card:nth-child(2) .loan-divline { background: var(--gold); }
+  .loan-card:nth-child(3) .loan-divline { background: var(--green-mid); }
+  .loan-card:nth-child(4) .loan-divline { background: var(--grey-dark); }
+
+  .loan-card h3 { font-size: 15px; font-weight: 700; color: var(--green-dark); margin-bottom: 6px; }
+  .loan-card:nth-child(2) h3 { color: var(--gold-mid); }
+  .loan-card:nth-child(3) h3 { color: var(--green-mid); }
+  .loan-card:nth-child(4) h3 { color: var(--grey-dark); }
+  .loan-card p { font-size: 12px; color: var(--text-muted); line-height: 1.6; margin-bottom: 16px; }
+
+  .loan-rate-row { display: flex; align-items: baseline; gap: 3px; }
+  .loan-rate-big { font-family: 'Playfair Display',serif; font-size: 26px; font-weight: 700; color: var(--text-dark); }
+  .loan-rate-pct { font-size: 14px; color: var(--text-muted); }
+  .loan-rate-sub { font-size: 10px; color: var(--text-muted); display: block; margin-top: 1px; }
+  .loan-apply-btn {
+    margin-top: 18px; width: 100%; padding: 9px;
+    border-radius: 4px; background: transparent;
+    border: 1px solid var(--green-dark);
+    font-size: 12px; font-weight: 700;
+    color: var(--green-dark); cursor: pointer;
+    transition: all 0.2s; text-decoration: none;
+    display: block; text-align: center; font-family: 'Lato',sans-serif;
+  }
+  .loan-apply-btn:hover { background: var(--green-dark); color: white; }
+  .loan-card:nth-child(2) .loan-apply-btn { border-color: var(--gold); color: var(--gold-mid); }
+  .loan-card:nth-child(2) .loan-apply-btn:hover { background: var(--gold); color: var(--green-dark); }
+
+  /* ── CARDS ────────────────────────────────────── */
+  #cards { background: var(--off-white); }
+  .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px,1fr)); gap: 24px; }
+  .card-wrap { display: flex; flex-direction: column; gap: 18px; }
+
+  .bcard {
+    border-radius: 14px; padding: 26px;
+    aspect-ratio: 1.65/1;
+    display: flex; flex-direction: column; justify-content: space-between;
+    box-shadow: var(--shadow-lg); position: relative; overflow: hidden;
+  }
+  .bcard::after {
+    content:''; position: absolute; right: -40px; top: -40px;
+    width: 180px; height: 180px; border-radius: 50%;
+    background: rgba(255,255,255,0.05);
+  }
+  .bc-green { background: linear-gradient(140deg, var(--green-dark) 0%, var(--green-mid) 100%); }
+  .bc-gold  { background: linear-gradient(140deg, #6B520A 0%, var(--gold) 100%); }
+  .bc-grey  { background: linear-gradient(140deg, #2E2E2E 0%, #555 100%); }
+
+  .bc-top { display: flex; justify-content: space-between; align-items: center; }
+  .bc-chip { width: 36px; height: 27px; background: rgba(183,153,13,0.75); border-radius: 5px; }
+  .bc-logo { font-family:'Playfair Display',serif; font-size: 13px; color: rgba(255,255,255,0.85); }
+  .bc-num { font-size: 15px; letter-spacing: 0.2em; color: rgba(255,255,255,0.7); font-weight: 300; }
+  .bc-bottom { display: flex; justify-content: space-between; }
+  .bc-lbl { font-size: 9px; text-transform: uppercase; letter-spacing: 0.1em; color: rgba(255,255,255,0.35); margin-bottom: 2px; }
+  .bc-val { font-size: 12px; color: rgba(255,255,255,0.85); }
+  .bc-net { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.85); align-self: center; }
+
+  .card-info h3 { font-size: 17px; font-weight: 700; color: var(--green-dark); margin-bottom: 6px; }
+  .card-info p { font-size: 13px; color: var(--text-muted); line-height: 1.6; margin-bottom: 14px; }
+  .card-perks { list-style: none; display: flex; flex-direction: column; gap: 6px; margin-bottom: 18px; }
+  .card-perks li {
+    font-size: 12px; color: var(--text-mid);
+    display: flex; align-items: center; gap: 7px;
+  }
+  .card-perks li::before {
+    content: '◆'; font-size: 7px; color: var(--gold); flex-shrink: 0;
+  }
+  .card-apply {
+    padding: 10px 24px; border-radius: 4px;
+    background: var(--green-dark); color: white;
+    border: none; font-size: 13px; font-weight: 700;
+    cursor: pointer; text-decoration: none;
+    display: inline-block; transition: all 0.2s; font-family: 'Lato',sans-serif;
+  }
+  .card-apply:hover { background: var(--green-mid); transform: translateY(-1px); }
+
+  /* ── CALLBACK ─────────────────────────────────── */
+  #callback { background: var(--green-dark); }
+  #callback .section-h2 { color: var(--white); }
+  #callback .section-sub { color: rgba(255,255,255,0.5); }
+  #callback .section-tag { color: var(--gold-light); }
+  #callback .section-tag::before { background: var(--gold); }
+
+  .cb-wrapper { display: grid; grid-template-columns: 1fr 1.15fr; gap: 64px; align-items: start; }
+
+  .cb-why h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; color: var(--white); margin-bottom: 22px;
+  }
+  .cb-reasons { list-style: none; display: flex; flex-direction: column; gap: 18px; }
+  .cb-reason { display: flex; gap: 14px; align-items: flex-start; }
+  .cb-rnum {
+    width: 30px; height: 30px; border-radius: 50%;
+    border: 1px solid rgba(183,153,13,0.45);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 700; color: var(--gold-light); flex-shrink: 0;
+  }
+  .cb-rtxt h4 { font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.9); margin-bottom: 3px; }
+  .cb-rtxt p { font-size: 12px; color: rgba(255,255,255,0.4); line-height: 1.6; }
+
+  .cb-form {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(183,153,13,0.2);
+    border-radius: 12px; padding: 36px;
+  }
+  .cf-title { font-family:'Playfair Display',serif; font-size: 20px; color: white; margin-bottom: 6px; }
+  .cf-sub { font-size: 12px; color: rgba(255,255,255,0.4); margin-bottom: 24px; }
+  .cf-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 14px; }
+  .cf-group { display: flex; flex-direction: column; gap: 5px; margin-bottom: 14px; }
+  .cf-group label { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.08em; }
+  .cf-group input, .cf-group select, .cf-group textarea {
+    padding: 11px 14px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px; color: white;
+    font-size: 13px; font-family: 'Lato',sans-serif;
+    outline: none; transition: border-color 0.2s; appearance: none;
+  }
+  .cf-group input::placeholder { color: rgba(255,255,255,0.2); }
+  .cf-group select option { background: var(--green-dark); }
+  .cf-group input:focus, .cf-group select:focus, .cf-group textarea:focus {
+    border-color: rgba(183,153,13,0.6);
+  }
+  .cf-group textarea { resize: vertical; min-height: 72px; }
+  .cf-submit {
+    width: 100%; padding: 13px;
+    background: var(--gold); border: none; border-radius: 4px;
+    color: var(--green-dark); font-size: 14px; font-weight: 700;
+    cursor: pointer; transition: all 0.25s; font-family: 'Lato',sans-serif; margin-top: 6px;
+  }
+  .cf-submit:hover { background: var(--gold-light); transform: translateY(-2px); }
+
+  .success-state {
+    display: none; text-align: center; padding: 28px;
+    color: white;
+  }
+  .success-state .si { font-size: 44px; margin-bottom: 14px; }
+  .success-state h3 { font-family:'Playfair Display',serif; font-size: 20px; margin-bottom: 8px; }
+  .success-state p { font-size: 13px; color: rgba(255,255,255,0.55); }
+
+  /* ── FOOTER ───────────────────────────────────── */
+  footer {
+    background: var(--footer-bar);
+    padding: 56px 5% 0;
+    border-top: 3px solid transparent;
+  }
+  .footer-grid {
+    display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr;
+    gap: 44px; padding-bottom: 44px;
+  }
+  .footer-brand p { font-size: 12px; color: rgba(255,255,255,0.35); line-height: 1.7; margin-top: 10px; max-width: 200px; }
+  .footer-col h4 { font-size: 11px; font-weight: 700; color: rgba(255,255,255,0.55); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 14px; }
+  .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .footer-col ul li a { font-size: 12px; color: rgba(255,255,255,0.3); text-decoration: none; transition: color 0.2s; }
+  .footer-col ul li a:hover { color: var(--gold-light); }
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.07);
+    padding: 18px 0 0;
+  }
+  .footer-copy { font-size: 11px; color: rgba(255,255,255,0.25); margin-bottom: 0; }
+  /* Intellect-style dual colour bar at very bottom */
+  .footer-bar-strip {
+    height: 6px;
+    background: linear-gradient(90deg, var(--green-dark) 50%, var(--gold) 50%);
+    margin-top: 18px;
+  }
+
+  /* ── TOAST ────────────────────────────────────── */
+  .toast {
+    position: fixed; bottom: 28px; right: 28px;
+    background: var(--green-dark); border: 1px solid var(--gold);
+    border-radius: 8px; padding: 14px 20px;
+    color: white; font-size: 13px; z-index: 999;
+    display: none; box-shadow: var(--shadow-lg);
+    animation: slideIn 0.3s ease;
+  }
+  @keyframes slideIn { from{transform:translateX(80px);opacity:0} to{transform:translateX(0);opacity:1} }
+  .toast.show { display: block; }
+
+  /* ── REVEAL ANIMATION ─────────────────────────── */
+  .reveal { opacity: 0; transform: translateY(18px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ────────────────────────────────── */
+  @media (max-width: 900px) {
+    .hero-card-area { display: none; }
+    .acontent.active { grid-template-columns: 1fr; }
+    .cb-wrapper { grid-template-columns: 1fr; }
+    .footer-grid { grid-template-columns: 1fr 1fr; }
+    .cf-row { grid-template-columns: 1fr; }
+  }
+  @media (max-width: 600px) {
+    .nav-links { display: none; }
+    .hero-stats { flex-wrap: wrap; gap: 20px; }
+    .footer-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#home" class="nav-logo">
+    <div class="nav-logo-box">S</div>
+    <div>
+      <div class="nav-logo-name">Smart<span>Bank</span></div>
+      <div class="nav-tagline">live your dream</div>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#products">Products</a></li>
+    <li><a href="#accounts">Accounts</a></li>
+    <li><a href="#loans">Loans</a></li>
+    <li><a href="#cards">Cards</a></li>
+    <li><a href="#callback">Contact</a></li>
+  </ul>
+  <div class="nav-cta">
+    <a href="#callback" class="btn-nav-outline">Request Callback</a>
+    <a href="#" onclick="goToDemo(event)" class="btn-nav-solid">Login →</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="home">
+  <div class="hero-grid"></div>
+  <div class="hero-wave-1"></div>
+  <div class="hero-wave-2"></div>
+  <div class="hero-wave-3"></div>
+
+  <div class="hero-content">
+    <div class="hero-badge">Digital Banking Excellence</div>
+    <h1 class="hero-h1">Banking Designed<br>for <em>Your Future</em></h1>
+    <p class="hero-sub">Experience seamless, intelligent banking with Smart Bank. Manage accounts, access loans, and enjoy premium card benefits — all in one secure platform.</p>
+    <div class="hero-actions">
+      <a href="#" onclick="goToDemo(event)" class="btn-primary">Open an Account →</a>
+      <a href="#products" class="btn-ghost">Explore Products</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">2.4M+</div><div class="hero-stat-label">Happy Customers</div></div>
+      <div><div class="hero-stat-num">$18B+</div><div class="hero-stat-label">Assets Under Mgmt.</div></div>
+      <div><div class="hero-stat-num">99.9%</div><div class="hero-stat-label">Uptime Guaranteed</div></div>
+    </div>
+  </div>
+
+  <div class="hero-card-area">
+    <div class="bank-hero-card">
+      <div class="bhc-top">
+        <div class="bhc-chip"></div>
+        <div class="bhc-brand">SmartBank</div>
+      </div>
+      <div class="bhc-num">4521 •••• •••• 7834</div>
+      <div class="bhc-bottom">
+        <div><div class="bhc-lbl">Card Holder</div><div class="bhc-val">JOHN A. SMITH</div></div>
+        <div><div class="bhc-lbl">Expires</div><div class="bhc-val">09/28</div></div>
+        <div style="align-self:center;font-size:13px;font-weight:700;color:var(--gold-light)">VISA</div>
+      </div>
+    </div>
+    <div class="bhc-card2"></div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="products">
+  <div class="section-header reveal">
+    <div class="section-tag">Our Offerings</div>
+    <h2 class="section-h2">Products Built Around You</h2>
+    <p class="section-sub">From everyday banking to premium credit products — Smart Bank has everything you need to grow and protect your wealth.</p>
+  </div>
+  <div class="products-grid">
+    <a href="#accounts" class="prod-card reveal">
+      <div class="prod-num">01</div>
+      <div class="prod-icon">🏦</div>
+      <h3>Bank Accounts</h3>
+      <p>Smart, flexible accounts designed to help your money grow — whether saving or managing daily transactions.</p>
+      <ul class="prod-feats">
+        <li>Zero minimum balance on Savings</li>
+        <li>Free unlimited transactions</li>
+        <li>Up to 5.2% p.a. interest rate</li>
+        <li>Instant online account opening</li>
+      </ul>
+      <span class="prod-link">Explore Accounts <span class="prod-arrow">→</span></span>
+    </a>
+    <a href="#loans" class="prod-card reveal">
+      <div class="prod-num">02</div>
+      <div class="prod-icon">💰</div>
+      <h3>Loans & Finance</h3>
+      <p>Competitive loan products with flexible repayment options to help you achieve your goals — personal, home, or business.</p>
+      <ul class="prod-feats">
+        <li>Personal loans from 6.5% p.a.</li>
+        <li>Home loans with 30-yr tenors</li>
+        <li>Pre-approval in 24 hours</li>
+        <li>No prepayment penalty</li>
+      </ul>
+      <span class="prod-link">View Loan Options <span class="prod-arrow">→</span></span>
+    </a>
+    <a href="#cards" class="prod-card reveal">
+      <div class="prod-num">03</div>
+      <div class="prod-icon">💳</div>
+      <h3>Credit & Debit Cards</h3>
+      <p>Premium cards with exceptional rewards, travel benefits, and world-class protection for every type of spender.</p>
+      <ul class="prod-feats">
+        <li>Up to 5x reward points</li>
+        <li>Airport lounge access worldwide</li>
+        <li>Zero forex markup on travel</li>
+        <li>Purchase protection included</li>
+      </ul>
+      <span class="prod-link">See All Cards <span class="prod-arrow">→</span></span>
+    </a>
+    <a href="#callback" class="prod-card reveal">
+      <div class="prod-num">04</div>
+      <div class="prod-icon">📞</div>
+      <h3>Request a Callback</h3>
+      <p>Speak with a dedicated banking advisor at a time that suits you. We'll find the right product for your needs.</p>
+      <ul class="prod-feats">
+        <li>Available 7 days a week</li>
+        <li>Dedicated relationship managers</li>
+        <li>Callback within 2 hours</li>
+        <li>Multilingual support</li>
+      </ul>
+      <span class="prod-link">Book Callback <span class="prod-arrow">→</span></span>
+    </a>
+  </div>
+</section>
+
+<!-- ACCOUNTS -->
+<section id="accounts">
+  <div class="section-header reveal">
+    <div class="section-tag">Accounts</div>
+    <h2 class="section-h2">The Right Account for Every Goal</h2>
+    <p class="section-sub">Whether you're building savings or running a business, we have an account that fits your lifestyle.</p>
+  </div>
+  <div class="tabs-row reveal">
+    <button class="atab active" onclick="switchTab(this,'sav')">Savings Account</button>
+    <button class="atab" onclick="switchTab(this,'cur')">Current Account</button>
+  </div>
+  <div id="sav" class="acontent active reveal">
+    <div>
+      <ul class="account-benefits">
+        <li class="ab-item"><div class="ab-icon">📈</div><div class="ab-text"><h4>High-Yield Interest</h4><p>Earn up to 5.2% p.a. on savings with our tiered interest program — the more you save, the more you earn.</p></div></li>
+        <li class="ab-item"><div class="ab-icon">💸</div><div class="ab-text"><h4>Zero Minimum Balance</h4><p>Open and maintain your account with no minimum balance requirement. Your money, your rules.</p></div></li>
+        <li class="ab-item"><div class="ab-icon">🔒</div><div class="ab-text"><h4>Fully Insured Deposits</h4><p>Your deposits are fully protected up to the legal limit, ensuring complete peace of mind.</p></div></li>
+      </ul>
+      <a href="#" onclick="goToDemo(event)" class="btn-primary">Open a Savings Account →</a>
+    </div>
+    <div class="feat-highlight-box">
+      <div class="fhb-header">
+        <div class="fhb-icon">🏦</div>
+        <div>
+          <div class="fhb-title">Smart Savings Account</div>
+          <div class="fhb-sub">Grow your money every day</div>
+        </div>
+      </div>
+      <div class="fhb-divider"></div>
+      <div class="fhb-features">
+        <div class="fhb-feat"><div class="fhb-feat-icon">📈</div><div><div class="fhb-feat-title">Up to 5.2% p.a. Interest</div><div class="fhb-feat-desc">Tiered rates — the more you save, the more you earn</div></div></div>
+        <div class="fhb-feat"><div class="fhb-feat-icon">🚫</div><div><div class="fhb-feat-title">Zero Minimum Balance</div><div class="fhb-feat-desc">No lock-ins, no penalties, no hidden charges</div></div></div>
+        <div class="fhb-feat"><div class="fhb-feat-icon">📲</div><div><div class="fhb-feat-title">Instant Mobile Access</div><div class="fhb-feat-desc">Open, manage and transact fully online</div></div></div>
+        <div class="fhb-feat"><div class="fhb-feat-icon">🛡️</div><div><div class="fhb-feat-title">Fully Insured</div><div class="fhb-feat-desc">Deposits protected up to the legal limit</div></div></div>
+      </div>
+    </div>
+  </div>
+  <div id="cur" class="acontent reveal">
+    <div>
+      <ul class="account-benefits">
+        <li class="ab-item"><div class="ab-icon">⚡</div><div class="ab-text"><h4>Unlimited Transactions</h4><p>Unlimited free NEFT, RTGS, and IMPS transfers with no transaction limits or surprise charges.</p></div></li>
+        <li class="ab-item"><div class="ab-icon">🌐</div><div class="ab-text"><h4>Overdraft Facility</h4><p>Access up to 2x your monthly turnover as overdraft with competitive interest rates.</p></div></li>
+        <li class="ab-item"><div class="ab-icon">📊</div><div class="ab-text"><h4>Business Insights</h4><p>Real-time cashflow dashboards, payroll tools, and accounting integrations built right in.</p></div></li>
+      </ul>
+      <a href="#" onclick="goToOnboarding(event)" class="btn-primary">Open a Current Account →</a>
+    </div>
+    <div class="feat-highlight-box">
+      <div class="fhb-header">
+        <div class="fhb-icon">🏢</div>
+        <div>
+          <div class="fhb-title">Smart Current Account</div>
+          <div class="fhb-sub">Built for business velocity</div>
+        </div>
+      </div>
+      <div class="fhb-divider"></div>
+      <div class="fhb-features">
+        <div class="fhb-feat"><div class="fhb-feat-icon">⚡</div><div><div class="fhb-feat-title">Unlimited Transactions</div><div class="fhb-feat-desc">Free NEFT, RTGS & IMPS with no daily cap</div></div></div>
+        <div class="fhb-feat"><div class="fhb-feat-icon">🔄</div><div><div class="fhb-feat-title">Overdraft Facility</div><div class="fhb-feat-desc">Up to 2x monthly turnover at competitive rates</div></div></div>
+        <div class="fhb-feat"><div class="fhb-feat-icon">📊</div><div><div class="fhb-feat-title">Business Insights Dashboard</div><div class="fhb-feat-desc">Real-time cashflow, payroll & accounting tools</div></div></div>
+        <div class="fhb-feat"><div class="fhb-feat-icon">🌐</div><div><div class="fhb-feat-title">Multi-Currency Support</div><div class="fhb-feat-desc">Send and receive payments in 20+ currencies</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOANS -->
+<section id="loans">
+  <div class="section-header reveal">
+    <div class="section-tag">Loans & Finance</div>
+    <h2 class="section-h2">Finance That Moves With You</h2>
+    <p class="section-sub">Flexible, affordable loan products with fast approval and transparent terms. No hidden fees, ever.</p>
+  </div>
+  <div class="loans-grid">
+    <div class="loan-card reveal">
+      <div class="loan-num">01</div>
+      <div class="loan-divline"></div>
+      <h3>Home Loan</h3>
+      <p>Turn your dream home into reality with low-rate home loans for purchase, construction, and refinancing.</p>
+      <div class="loan-rate-row"><span class="loan-rate-big">3.9</span><span class="loan-rate-pct">%</span></div>
+      <span class="loan-rate-sub">Starting interest rate p.a.</span>
+      <a href="#" onclick="goToDemo(event)" class="loan-apply-btn">Apply Now</a>
+    </div>
+    <div class="loan-card reveal">
+      <div class="loan-num">02</div>
+      <div class="loan-divline"></div>
+      <h3>Personal Loan</h3>
+      <p>Quick personal loans for any purpose — travel, education, medical. Pre-approval in 24 hours.</p>
+      <div class="loan-rate-row"><span class="loan-rate-big">6.5</span><span class="loan-rate-pct">%</span></div>
+      <span class="loan-rate-sub">Starting interest rate p.a.</span>
+      <a href="#" onclick="goToDemo(event)" class="loan-apply-btn">Apply Now</a>
+    </div>
+    <div class="loan-card reveal">
+      <div class="loan-num">03</div>
+      <div class="loan-divline"></div>
+      <h3>Auto Loan</h3>
+      <p>Drive your dream car sooner with competitive auto finance for new and used vehicles from any dealership.</p>
+      <div class="loan-rate-row"><span class="loan-rate-big">4.5</span><span class="loan-rate-pct">%</span></div>
+      <span class="loan-rate-sub">Starting interest rate p.a.</span>
+      <a href="#" onclick="goToDemo(event)" class="loan-apply-btn">Apply Now</a>
+    </div>
+    <div class="loan-card reveal">
+      <div class="loan-num">04</div>
+      <div class="loan-divline"></div>
+      <h3>Business Loan</h3>
+      <p>Fuel business growth with flexible working capital, term loans, and invoice financing for SMEs.</p>
+      <div class="loan-rate-row"><span class="loan-rate-big">7.2</span><span class="loan-rate-pct">%</span></div>
+      <span class="loan-rate-sub">Starting interest rate p.a.</span>
+      <a href="#" onclick="goToDemo(event)" class="loan-apply-btn">Apply Now</a>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section id="cards">
+  <div class="section-header reveal">
+    <div class="section-tag">Credit & Debit Cards</div>
+    <h2 class="section-h2">Cards Worth Carrying</h2>
+    <p class="section-sub">Every Smart Bank card comes loaded with benefits, security, and rewards that make every swipe count.</p>
+  </div>
+  <div class="cards-grid">
+    <div class="card-wrap reveal">
+      <div class="bcard bc-green">
+        <div class="bc-top"><div class="bc-chip"></div><div class="bc-logo">SmartBank</div></div>
+        <div class="bc-num">4521 •••• •••• 1234</div>
+        <div class="bc-bottom">
+          <div><div class="bc-lbl">Card Holder</div><div class="bc-val">JOHN A. SMITH</div></div>
+          <div><div class="bc-lbl">Expires</div><div class="bc-val">09/28</div></div>
+          <div class="bc-net">VISA</div>
+        </div>
+      </div>
+      <div class="card-info">
+        <h3>Classic Debit Card</h3>
+        <p>Your everyday banking companion — secure, widely accepted, with built-in rewards on every purchase.</p>
+        <ul class="card-perks">
+          <li>Free ATM withdrawals at 10,000+ ATMs</li>
+          <li>1% cashback on all spending</li>
+          <li>Contactless & Apple/Google Pay</li>
+          <li>Instant freeze/unfreeze via app</li>
+        </ul>
+        <a href="#" onclick="goToDemo(event)" class="card-apply">Apply for Free</a>
+      </div>
+    </div>
+    <div class="card-wrap reveal">
+      <div class="bcard bc-gold">
+        <div class="bc-top"><div class="bc-chip" style="background:rgba(255,255,255,0.3)"></div><div class="bc-logo">SmartBank Gold</div></div>
+        <div class="bc-num">5512 •••• •••• 7890</div>
+        <div class="bc-bottom">
+          <div><div class="bc-lbl">Card Holder</div><div class="bc-val">SARAH M. JONES</div></div>
+          <div><div class="bc-lbl">Expires</div><div class="bc-val">12/27</div></div>
+          <div class="bc-net">MC</div>
+        </div>
+      </div>
+      <div class="card-info">
+        <h3>Gold Credit Card</h3>
+        <p>Elevated rewards, travel privileges, and premium protection for those who demand more from their card.</p>
+        <ul class="card-perks">
+          <li>3x reward points on dining & travel</li>
+          <li>Airport lounge access (6 visits/year)</li>
+          <li>Zero forex markup abroad</li>
+          <li>Travel & purchase insurance included</li>
+        </ul>
+        <a href="#" onclick="goToDemo(event)" class="card-apply">Apply Now</a>
+      </div>
+    </div>
+    <div class="card-wrap reveal">
+      <div class="bcard bc-grey">
+        <div class="bc-top"><div class="bc-chip" style="background:rgba(255,255,255,0.18)"></div><div class="bc-logo">SmartBank Platinum</div></div>
+        <div class="bc-num">3712 •••• •••• 5678</div>
+        <div class="bc-bottom">
+          <div><div class="bc-lbl">Card Holder</div><div class="bc-val">ALEX R. KUMAR</div></div>
+          <div><div class="bc-lbl">Expires</div><div class="bc-val">03/29</div></div>
+          <div class="bc-net">AMEX</div>
+        </div>
+      </div>
+      <div class="card-info">
+        <h3>Platinum Elite Card</h3>
+        <p>The pinnacle of banking privilege — unlimited lounge access, concierge, and top-tier rewards.</p>
+        <ul class="card-perks">
+          <li>5x points on all purchases</li>
+          <li>Unlimited global lounge access</li>
+          <li>Dedicated concierge 24/7</li>
+          <li>Hotel & flight upgrade benefits</li>
+        </ul>
+        <a href="#" onclick="goToDemo(event)" class="card-apply">Apply Now</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CALLBACK -->
+<section id="callback">
+  <div class="section-header reveal">
+    <div class="section-tag">Get in Touch</div>
+    <h2 class="section-h2">Talk to a Banking Advisor</h2>
+    <p class="section-sub">Have questions? Request a callback and a dedicated advisor will reach you at your convenience.</p>
+  </div>
+  <div class="cb-wrapper">
+    <div class="cb-why reveal">
+      <h3>Why request a callback?</h3>
+      <ul class="cb-reasons">
+        <li class="cb-reason"><div class="cb-rnum">01</div><div class="cb-rtxt"><h4>Personalised Advice</h4><p>Our advisors understand your financial goals and recommend the right products for you.</p></div></li>
+        <li class="cb-reason"><div class="cb-rnum">02</div><div class="cb-rtxt"><h4>Fast Response</h4><p>We call back within 2 hours during business hours. Evening and weekend slots also available.</p></div></li>
+        <li class="cb-reason"><div class="cb-rnum">03</div><div class="cb-rtxt"><h4>No Obligation</h4><p>Explore your options freely with no pressure to apply. We're here to help you decide.</p></div></li>
+        <li class="cb-reason"><div class="cb-rnum">04</div><div class="cb-rtxt"><h4>Apply Directly Online</h4><p>Ready to apply? Head to our digital banking platform to open an account or apply for a product.</p></div></li>
+      </ul>
+      <div style="margin-top:28px">
+        <a href="#" onclick="goToDemo(event)" class="btn-primary">Apply Online Now →</a>
+      </div>
+    </div>
+    <div class="cb-form reveal">
+      <div id="form-inner">
+        <div class="cf-title">Request a Callback</div>
+        <div class="cf-sub">Fill in your details and we'll be in touch shortly.</div>
+        <div class="cf-row">
+          <div class="cf-group"><label>First Name</label><input type="text" placeholder="John"></div>
+          <div class="cf-group"><label>Last Name</label><input type="text" placeholder="Smith"></div>
+        </div>
+        <div class="cf-group"><label>Email Address</label><input type="email" placeholder="john@example.com"></div>
+        <div class="cf-group"><label>Phone Number</label><input type="tel" placeholder="+60 12 000 0000"></div>
+        <div class="cf-group">
+          <label>Product of Interest</label>
+          <select>
+            <option value="">Select a product...</option>
+            <option>Savings Account</option>
+            <option>Current Account</option>
+            <option>Personal Loan</option>
+            <option>Home Loan</option>
+            <option>Auto Loan</option>
+            <option>Business Loan</option>
+            <option>Classic Debit Card</option>
+            <option>Gold Credit Card</option>
+            <option>Platinum Elite Card</option>
+            <option>General Enquiry</option>
+          </select>
+        </div>
+        <div class="cf-group">
+          <label>Preferred Callback Time</label>
+          <select>
+            <option>Within 2 hours</option>
+            <option>Morning (9AM – 12PM)</option>
+            <option>Afternoon (12PM – 5PM)</option>
+            <option>Evening (5PM – 8PM)</option>
+          </select>
+        </div>
+        <div class="cf-group"><label>Message (Optional)</label><textarea placeholder="Tell us about your needs..."></textarea></div>
+        <button class="cf-submit" onclick="submitForm()">Submit Request</button>
+      </div>
+      <div class="success-state" id="success-box">
+        <div class="si">✅</div>
+        <h3>Request Submitted!</h3>
+        <p>Thank you! An advisor will call you at your preferred time. You can also apply directly online.</p>
+        <a href="#" onclick="goToDemo(event)" class="btn-primary" style="margin-top:18px;display:inline-flex">Apply Online →</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-brand">
+      <a href="#home" class="nav-logo" style="gap:8px">
+        <div class="nav-logo-box" style="width:32px;height:32px;font-size:16px">S</div>
+        <div>
+          <div class="nav-logo-name" style="font-size:16px">Smart<span>Bank</span></div>
+          <div class="nav-tagline">live your dream</div>
+        </div>
+      </a>
+      <p>A modern bank built on trust, technology, and transparency. Empowering millions to achieve financial freedom.</p>
+    </div>
+    <div class="footer-col">
+      <h4>Products</h4>
+      <ul>
+        <li><a href="#accounts">Savings Account</a></li>
+        <li><a href="#accounts">Current Account</a></li>
+        <li><a href="#loans">Personal Loan</a></li>
+        <li><a href="#loans">Home Loan</a></li>
+        <li><a href="#cards">Credit Cards</a></li>
+        <li><a href="#cards">Debit Cards</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Banking</h4>
+      <ul>
+        <li><a href="#" onclick="goToDemo(event)">Online Banking</a></li>
+        <li><a href="#">Mobile App</a></li>
+        <li><a href="#">ATM Locator</a></li>
+        <li><a href="#">Branch Finder</a></li>
+        <li><a href="#">FX Rates</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h4>Support</h4>
+      <ul>
+        <li><a href="#callback">Contact Us</a></li>
+        <li><a href="#">FAQs</a></li>
+        <li><a href="#">Security Centre</a></li>
+        <li><a href="#">Complaints</a></li>
+        <li><a href="#">Privacy Policy</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Smart Bank. All rights reserved. Powered by Intellect Design Arena.</div>
+  </div>
+  <div class="footer-bar-strip"></div>
+</footer>
+
+<div class="toast" id="toast">✅ Callback request submitted successfully!</div>
+
+<script>
+  function switchTab(btn, id) {
+    document.querySelectorAll('.atab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.acontent').forEach(c => c.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(id).classList.add('active');
+  }
+  function submitForm() {
+    document.getElementById('form-inner').style.display = 'none';
+    document.getElementById('success-box').style.display = 'block';
+    const t = document.getElementById('toast');
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 4000);
+  }
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+</script>
+<script>
+function goToDemo(e) {
+  e.preventDefault();
+  var url = atob("aHR0cHM6Ly9pZ2NiZGVtb3MyNC5pbnRlbGxlY3RmYWJyaWMuaW8vZGVwLXNpdC1yZXRhaWwvIy9sb2dpbi1zcGFjZS9lbnRyeS1zaGVsbC9sb2dpbi9sb2dpbi1mb3Jt");
+  window.open(url, "_blank");
+}
+function goToOnboarding(e) {
+  e.preventDefault();
+  var url = atob("aHR0cHM6Ly9pZ2NiZGVtb3MyNC5pbnRlbGxlY3RmYWJyaWMuaW8vZGVwLXNpdC1yZXRhaWwvIy9wcmVsb2dpbi1zcGFjZS9lbnRyeS1zaGVsbC9vbmJvYXJkaW5nL3Byb2R1Y3Qtc2VsZWN0aW9u");
+  window.open(url, "_blank");
+}
+</script>
+</body>
+</html>
